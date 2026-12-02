@@ -51,7 +51,7 @@ Local development needs no cloud credentials: it uses `data/rooms.json` and serv
 3. Use the connected store's default **OIDC** access. Vercel supplies `BLOB_STORE_ID` and its rotating `VERCEL_OIDC_TOKEN` to the server. Alternatively, select **Add a read-write token env var to this connection** to supply `BLOB_READ_WRITE_TOKEN`. Never put these credentials in frontend code or GitHub.
 4. Deploy or redeploy after connecting storage. Open the production HTTPS URL and create a fresh map there. Send its invite privately to the second device.
 
-No database, always-on server, or external realtime service is required. The serverless entry point is `api/[...path].js`; static assets and local Leaflet files are prepared by `scripts/build.js`. `GET /api/health` reports the selected storage and sync mode. A successful health response alone does not verify storage credentials; creating a map does.
+No database, always-on server, or external realtime service is required. The serverless entry point is `api/index.js`; explicit rewrites send every nested `/api/` URL to this function. Static assets and local Leaflet files are prepared by `scripts/build.js`. `GET /api/health` reports the selected storage and sync mode. A successful health response alone does not verify storage credentials; creating a map does.
 
 **Storage setup is required, not optional.** Without a connected private store, the page can load but room creation and updates fail visibly. Vercel deployments never fall back to a temporary local database.
 

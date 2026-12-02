@@ -5,8 +5,11 @@
   "outputDirectory": "dist",
   "regions": ["bom1"],
   "functions": {
-    "api/[...path].js": { "maxDuration": 30 }
+    "api/index.js": { "maxDuration": 30 }
   },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
