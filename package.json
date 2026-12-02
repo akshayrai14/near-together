@@ -1,0 +1,16 @@
+{
+  "name": "near-together",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A private, battery-conscious location-sharing map for two.",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.js",
+    "test": "node --test test/server.test.js test/storage.test.js",
+    "test:browser": "playwright test"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "@vercel/blob": "^2.9.0", "leaflet": "^1.9.4" },
+  "devDependencies": { "@playwright/test": "^1.58.2" }
+}

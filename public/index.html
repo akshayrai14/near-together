@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="One private map. Just the two of you. Share your live location with a person you choose.">
+  <title>Near Together - Your little corner of the world</title>
+  <link rel="stylesheet" href="/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/hearts.css">
+  <script defer src="/leaflet/leaflet.js"></script>
+  <script defer src="/landmarks.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Near Together home"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span>near<span class="brand-light">together</span><span class="beta">FOR TWO</span></a>
+    <span class="private-label"><span aria-hidden="true">&#9671;</span> A little closer, wherever you are</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">YOUR PEOPLE. YOUR PLACE.</p><h1>A whole city.<br>Just <em>the two of you.</em></h1><p class="subtitle">Two little hearts. One shared map. Feel a little closer.</p></div>
+      <div class="intro-note"><span class="mini-dots" aria-hidden="true"><i></i><i></i></span><p>A red heart for one.<br>A yellow heart for the other.<br><strong>A connection in between.</strong></p></div>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <div><span class="section-kicker">A SPACE FOR YOUR PERSON</span><h2 id="welcome-title">Every good map starts with you.</h2><p>Create your private map, then invite one person. Your location is only shared when you allow it.</p></div>
+      <button id="create-pair" class="button primary">Create our map <span aria-hidden="true">&#8599;</span></button>
+    </section>
+    <section id="workspace" class="workspace" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-heading"><h2>Your little circle</h2><span id="pair-count" class="count">1 / 2</span></div>
+        <p class="sidebar-description">Only two seats. Always your colors.</p>
+        <div id="people" class="people"></div>
+        <div id="manage-pair" class="manage-pair" hidden><button id="replace-person" class="button secondary">Invite someone new <span aria-hidden="true">&#8599;</span></button><p>Clear the yellow seat and make a fresh invite. Your red seat stays.</p></div>
+        <div id="invite-panel" class="invite-panel" hidden><span class="section-kicker">SAVE A SEAT</span><h3>Better with your person.</h3><p>Send this private invite to one person. Once they join, the map is just yours.</p><button id="copy-invite" class="button secondary">Copy invite link <span aria-hidden="true">&#8599;</span></button><span id="copy-status" class="copy-status" role="status"></span></div>
+        <div class="location-controls"><div class="action-buttons"><button id="location-button" class="button primary">Share my location <span aria-hidden="true">&#8853;</span></button><button id="stop-button" class="text-button" aria-label="Pause location sharing" hidden><span class="desktop-label">Pause location sharing</span><span class="mobile-label" aria-hidden="true">Pause</span></button></div><p id="permission-message">Battery saver: location checks every 2 minutes, only while this page is visible.</p></div>
+        <div class="privacy-note"><span aria-hidden="true">&#9671;</span><p><strong>Private by invitation.</strong><br>Only your two saved browsers can see this map. Keep the invite between you.</p></div>
+      </aside>
+      <div class="map-panel">
+        <div class="map-toolbar"><div><span class="toolbar-dot"></span><strong id="city-name">Our city, right now</strong><span id="connection" class="connection">Connecting</span></div><button id="fit-map" class="map-button" title="Show both people" aria-label="Show both people on the map">&#8982;</button></div>
+        <nav class="city-switcher" aria-label="Explore your cities"><div class="city-tabs"><button data-city="delhi" aria-pressed="true">Delhi / Noida</button><button data-city="bengaluru" aria-pressed="false">Bengaluru</button><button data-city="varanasi" aria-pressed="false">Varanasi</button></div><button id="toggle-landmarks" class="landmark-toggle" aria-pressed="true" title="Show or hide reference landmarks"><span aria-hidden="true">&#9873;</span><span class="landmark-toggle-label">Landmarks</span></button></nav>
+        <div id="map" aria-label="Shared city map with red and yellow heart-shaped location markers"></div>
+        <div id="map-empty" class="map-empty"><span class="empty-icon" aria-hidden="true">&#8853;</span><h3>Your world starts here.</h3><p>Share your location to put your first heart on the map.</p></div>
+        <div class="map-legend"><span><i class="legend-dot red"></i> Person one</span><span><i class="legend-dot yellow"></i> Person two</span><span class="legend-divider"></span><span id="map-status">Waiting for a location</span></div>
+      </div>
+    </section>
+    <section class="how-it-works" aria-label="How it works"><div><span class="step">01</span><p><strong>Make it yours</strong><span>Create a private space for two.</span></p></div><div><span class="step">02</span><p><strong>Let your person in</strong><span>One invite. One yellow heart.</span></p></div><div><span class="step">03</span><p><strong>Find a little closeness</strong><span>Stay connected as life moves.</span></p></div></section>
+    <footer><span class="footer-brand">near together</span><span>Battery saver: 2-minute checks while visible. No tracking when closed.</span><span>Made for your small world.</span></footer>
+    <p class="browser-note">Location needs HTTPS (or localhost). Your browser decides how long permission lasts and may suspend background tabs. Last-known locations stay visible until replaced. Map tiles by OpenStreetMap; visible map areas are requested from its servers.</p>
+  </main>
+  <dialog id="invite-dialog"><h2>Your invite link</h2><p>Copy this link and send it privately to your person.</p><input id="invite-input" readonly aria-label="Private invite link"><button id="close-dialog" class="button primary">Done</button></dialog>
+  <dialog id="replace-dialog" aria-labelledby="replace-title"><h2 id="replace-title">Invite someone new?</h2><p>This removes person two and their saved location from this map. Their browser and the old invite will no longer have access. Your red seat and location stay unchanged.</p><p id="replace-error" role="alert" hidden></p><form method="dialog" class="dialog-actions"><button id="cancel-replace" class="button secondary">Cancel</button><button id="confirm-replace" type="button" class="button primary">Remove person two</button></form></dialog>
+</body>
+</html>

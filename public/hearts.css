@@ -1,0 +1,82 @@
+.location-dot.location-heart {
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.location-heart::after {
+  display: none;
+}
+
+.heart-symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.location-heart .heart-symbol {
+  position: absolute;
+  inset: 0;
+}
+
+.heart-fill {
+  fill: var(--dot);
+  stroke: white;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px #3334);
+}
+
+.heart-halo {
+  fill: none;
+  stroke: var(--dot);
+  stroke-width: 1.5;
+  transform-origin: center;
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.stale .heart-halo {
+  animation: none;
+  opacity: 0.25;
+  transform: scale(1.2);
+}
+
+.location-heart .marker-label {
+  top: 35px;
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  background: none;
+  border-radius: 0;
+  fill: var(--red);
+}
+
+.legend-dot.yellow {
+  background: none;
+  fill: var(--yellow);
+}
+
+.mini-dots i,
+.mini-dots i + i {
+  width: var(--intro-heart-size, 21px);
+  height: var(--intro-heart-size, 21px);
+  background: none;
+  box-shadow: none;
+  fill: var(--red);
+}
+
+.mini-dots i + i {
+  fill: var(--yellow);
+}
+
+.page-hidden *,
+.page-hidden *::before,
+.page-hidden *::after {
+  animation-play-state: paused !important;
+}
