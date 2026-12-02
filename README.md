@@ -2,6 +2,8 @@
 
 **A whole city. Just the two of you.**
 
+**[Open the app](https://near-together.vercel.app)**
+
 A private, mobile-friendly location-sharing map for two browsers. One red heart, one yellow heart, and a little more closeness. Built with vanilla JavaScript, Leaflet, and OpenStreetMap, with a database-free Vercel backend powered by **private Vercel Blob storage**.
 
 ![Desktop view of Near Together with two demo hearts and illustrated city landmarks](docs/images/desktop-map.png)
